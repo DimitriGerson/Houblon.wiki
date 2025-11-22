@@ -11,4 +11,7 @@ git branch -d nom_de_la_branche
 -git branch -vv  
 ## Nettoyer les branches distantes
 -git fetch -p (ou git fetch --prune)
-
+## Récupérer les branches distantes
+-git fetch
+## Créer une branche locale à partir d'une branche distante
+-git checkout -b feature-x origin/feature-x
