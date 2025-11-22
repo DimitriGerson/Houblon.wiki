@@ -9,4 +9,6 @@ git branch -d nom_de_la_branche
 -git checkout -b feature1 origin/feature1
 ## Vérifier que la branche suit bien le remote
 -git branch -vv  
+## Nettoyer les branches distantes
+-git fetch -p (ou git fetch --prune)
 
