@@ -5,3 +5,4 @@ Pour créer ces fichier la commande est la suivante :
 ```bash
 for f in src/*.py ; do python generation_docstring.py $f ; done
 ```
+L'évolution sera de générer la documentation à chaque push sur le main.
