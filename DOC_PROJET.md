@@ -6,6 +6,7 @@
 - ###-fichier-main.py
 - ###-fichier-network_setup.py
 - ###-fichier-technique_sensors.py
+- ###-fichier-mqtt_client.py
 - ###-fichier-mqtt_utils.py
 - ###-fichier-boot.py
 
@@ -166,6 +167,10 @@ Exemple :
     tech = Techniques("config.json")
     data = tech.read_all()
     tech.save_measure(data)
+
+
+## Fichier: mqtt_client.py
+
 
 
 ## Fichier: mqtt_utils.py
