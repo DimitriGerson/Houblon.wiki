@@ -11,3 +11,5 @@ POur la mise en place du projet j'ai besoin d'un CI/CD qui me fera gagner du tem
 page dédié pour chacun de ces fonctionnements.
 
 J'ai aussi besoin d'une boite à outils pour les commandes sur Debian
+
+J'ai un script qui récupèrer les données depuis mon src et les envoyer sur le ESP8266
