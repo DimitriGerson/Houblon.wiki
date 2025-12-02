@@ -21,3 +21,14 @@ mosquitto_pub -h localhost -t test/topic -m "Hello MQTT" -u mqttuser -P dimgers
 ```
 pour faire une publication
 on verra Hello MQTT dans le premier terminal.
+Pour connaître l'état du server MQTT : 
+sudo systemctl status mosquitto
+Pour arrêter Mosquitto seulement pour cette session stopper temporairement
+sudo systemctl stop mosquitto
+Pour désactiver Mosquitto pour qu'il ne démarre plus au boot
+sudo systemctl disable mosquitto
+Pour redémarrer Mosquitto
+sudo systemctl restart mosquitto 
+Pour désinstaller complètement Mosquitto
+sudo apt remove --purge mosquitto mosquitto-client -y
+sudo rm -rf /etc/mosquitto
