@@ -13,5 +13,7 @@ sudo apt upsate
 sudo apt install mosquitto mosquitto-clients -y
 ## Vérification
 which mosquitto_sub
-## Utiliser Mosquitto
-mosquitto_sub -h localhost -t test/topic -u mqttuser
+## Utiliser Mosquitto qui écoute
+mosquitto_sub -h localhost -t test/topic -u mqttuser -P dimgers
+## Puis publier dans une autre fenêtre 
+mosquitto_pub -h localhost -t test/topic -m "Hello MQTT" -u mqttuser -P dimgers
