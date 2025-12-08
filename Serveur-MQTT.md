@@ -17,3 +17,5 @@ which mosquitto_sub
 mosquitto_sub -h localhost -t test/topic -u mqttuser -P dimgers
 ## Puis publier dans une autre fenêtre 
 mosquitto_pub -h localhost -t test/topic -m "Hello MQTT" -u mqttuser -P dimgers
+## Mon serveur mosquitto sur mon raspberry est à l'adresse ip suivante 192.168.1.159 et son mot de pass est dimitri
+j'ai un deuxième utilisateur pour le serveur mosquitto c'est dimitri et son mot de pass 36773677
