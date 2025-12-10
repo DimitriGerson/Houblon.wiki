@@ -19,3 +19,4 @@ mosquitto_sub -h localhost -t test/topic -u mqttuser -P dimgers
 mosquitto_pub -h localhost -t test/topic -m "Hello MQTT" -u mqttuser -P dimgers
 ## Mon serveur mosquitto sur mon raspberry est à l'adresse ip suivante 192.168.1.159 et son mot de pass est dimitri
 j'ai un deuxième utilisateur pour le serveur mosquitto c'est dimitri et son mot de pass 36773677
+Pour avoir le mode verbose avec l'ensemble du chemin : mosquitto_sub -h localhost -t "#" -v -u mqttuser -P dimgers
