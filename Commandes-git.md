@@ -15,3 +15,5 @@ git branch -d nom_de_la_branche
 -git fetch
 ## Supprimer une modification pas encore add
 git checkout -- data.json
+## Pour voir le graph
+git log --oneline --decorate --graph --all
