@@ -13,4 +13,5 @@ git branch -d nom_de_la_branche
 -git fetch -p (ou git fetch --prune)
 ## Récupérer les branches distantes
 -git fetch
-
+## Supprimer une modification pas encore add
+git checkout -- data.json
