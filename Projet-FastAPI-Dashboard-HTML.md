@@ -8,14 +8,18 @@ iot-dashboard/
 └── mqtt_data.db          # Base SQLite (déjà créée par ton script)  
 
 
-✅ 1. Fichier requirements.txt
-fastapi
-uvicorn
-paho-mqtt
-chart.js
+✅ 1. Fichier requirements.txt  
+```txt 
+fastapi  
+uvicorn  
+paho-mqtt  
+chart.js  
+```
 
 Installation :
-Shellpip install -r requirements.txtAfficher plus de lignes
+```shell
+pip install -r requirements.txtAfficher plus de lignes
+```
 
 ✅ 2. Fichier app.py
 ```python 
