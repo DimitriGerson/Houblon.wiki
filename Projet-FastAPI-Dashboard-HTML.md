@@ -17,7 +17,79 @@ Installation :
 Shellpip install -r requirements.txtAfficher plus de lignes
 
 ✅ 2. Fichier app.py
-Python#!/usr/bin/env python3import asyncioimport threadingimport timeimport sqlite3from fastapi import FastAPI, WebSocketfrom fastapi.responses import FileResponsefrom fastapi.staticfiles import StaticFilesfrom paho.mqtt import client as mqttapp = FastAPI(title="IoT Dashboard API")# Cache des dernières valeurs MQTTlatest_values = {}clients = set()DB_PATH = "mqtt_data.db"MQTT_HOST = "localhost"MQTT_PORT = 1883# --- MQTT ---def on_connect(c, u, f, rc):    print("[MQTT] Connecté")    c.subscribe(("capteurs/#", 1))def on_message(c, u, msg):    payload = msg.payload.decode("utf-8", "replace")    envelope = {"topic": msg.topic, "payload": payload, "ts": int(time.time())}    latest_values[msg.topic] = envelope    # Push aux clients WebSocket    for ws in list(clients):        asyncio.get_event_loop().create_task(ws.send_json(envelope))def start_mqtt():    cli = mqtt.Client("fastapi-subscriber")    cli.on_connect = on_connect    cli.on_message = on_message    cli.connect(MQTT_HOST, MQTT_PORT, 60)    cli.loop_forever()@app.on_event("startup")def startup():    threading.Thread(target=start_mqtt, daemon=True).start()# --- REST ---@app.get("/messages")def list_messages(limit: int = 50):    conn = sqlite3.connect(DB_PATH)    conn.row_factory = sqlite3.Row    rows = conn.execute("SELECT topic, payload_text, ts FROM mqtt_messages ORDER BY ts DESC LIMIT ?", (limit,)).fetchall()    conn.close()    return {"count": len(rows), "items": [dict(r) for r in rows]}@app.get("/last")def last(topic: str):    return latest_values.get(topic, {"error": "Topic inconnu"})# --- WebSocket ---@app.websocket("/ws")async def ws_endpoint(ws: WebSocket):    await ws.accept()    clients.add(ws)    try:        while True:            await asyncio.sleep(30)            await ws.send_json({"type": "ping", "ts": int(time.time())})    except:        clients.remove(ws)# --- Dashboard statique ---app.mount("/", StaticFilesAfficher moinsBloc de code développé
+```python 
+#!/usr/bin/env python3
+import asyncio
+import threading
+import time
+import sqlite3
+from fastapi import FastAPI, WebSocket
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from paho.mqtt import client as mqtt
+
+app = FastAPI(title="IoT Dashboard API")
+
+# Cache des dernières valeurs MQTT
+latest_values = {}
+clients = set()
+
+DB_PATH = "mqtt_data.db"
+MQTT_HOST = "localhost"
+MQTT_PORT = 1883
+
+# --- MQTT ---
+def on_connect(c, u, f, rc):
+    print("[MQTT] Connecté")
+    c.subscribe(("capteurs/#", 1))
+
+def on_message(c, u, msg):
+    payload = msg.payload.decode("utf-8", "replace")
+    envelope = {"topic": msg.topic, "payload": payload, "ts": int(time.time())}
+    latest_values[msg.topic] = envelope
+    # Push aux clients WebSocket
+    for ws in list(clients):
+        asyncio.get_event_loop().create_task(ws.send_json(envelope))
+
+def start_mqtt():
+    cli = mqtt.Client("fastapi-subscriber")
+    cli.on_connect = on_connect
+    cli.on_message = on_message
+    cli.connect(MQTT_HOST, MQTT_PORT, 60)
+    cli.loop_forever()
+
+@app.on_event("startup")
+def startup():
+    threading.Thread(target=start_mqtt, daemon=True).start()
+
+# --- REST ---
+@app.get("/messages")
+def list_messages(limit: int = 50):
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute("SELECT topic, payload_text, ts FROM mqtt_messages ORDER BY ts DESC LIMIT ?", (limit,)).fetchall()
+    conn.close()
+    return {"count": len(rows), "items": [dict(r) for r in rows]}
+
+@app.get("/last")
+def last(topic: str):
+    return latest_values.get(topic, {"error": "Topic inconnu"})
+
+# --- WebSocket ---
+@app.websocket("/ws")
+async def ws_endpoint(ws: WebSocket):
+    await ws.accept()
+    clients.add(ws)
+    try:
+        while True:
+            await asyncio.sleep(30)
+            await ws.send_json({"type": "ping", "ts": int(time.time())})
+    except:
+        clients.remove(ws)
+
+# --- Dashboard statique ---
+app.mount("/", StaticFiles
+```
 Lancer :
 Shelluvicorn app:app --host 0.0.0.0 --port 8000Afficher plus de lignes
 
