@@ -169,9 +169,9 @@ ws.onmessage = (ev) => {
 </body>
 ```
 
-✅ Résultat
+✅ Résultat  
 
-Accède à http://localhost:8000 → tableau + graphique.
-Historique via /messages (BDD SQLite).
-Temps réel via /ws (WebSocket).
-Dernières valeurs MQTT via /last.
+Accède à http://localhost:8000 → tableau + graphique.  
+Historique via /messages (BDD SQLite).  
+Temps réel via /ws (WebSocket).  
+Dernières valeurs MQTT via /last.  
