@@ -91,10 +91,78 @@ async def ws_endpoint(ws: WebSocket):
 app.mount("/", StaticFiles
 ```
 Lancer :
-Shelluvicorn app:app --host 0.0.0.0 --port 8000Afficher plus de lignes
+```shell
+uvicorn app:app --host 0.0.0.0 --port 8000
+```
 
 ✅ 3. Fichier dashboard/index.html
-HTML<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>IoT Dashboard</title><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><style>body { font-family: Arial; margin: 20px; }#log { white-space: pre; background: #f4f4f4; padding: 10px; height: 150px; overflow-y: scroll; }canvas { max-width: 600px; }</style></head><body><h1>Tableau de bord IoT</h1><h2>Dernières mesures</h2><div id="log"></div><h2>Graphique</h2><canvas id="chart"></canvas><script>const logDiv = document.getElementById("log");const log = (m) => { logDiv.textContent += m + "\n"; logDiv.scrollTop = logDiv.scrollHeight; };// Graphique Chart.jsconst ctx = document.getElementById('chart').getContext('2d');const chart = new Chart(ctx, {    type: 'line',    data: { labels: [], datasets: [{ label: 'Température', data: [], borderColor: 'blue', fill: false }] },    options: { scales: { y: { beginAtZero: false } } }});// Charger l'historiquefetch("/messages?limit=20").then(r => r.json()).then(data => {    data.items.reverse().forEach(item => {        log(`[${item.topic}] ${item.payload_text}`);        if(item.topic.includes("temperature")) {            chart.data.labels.push(new Date(item.ts*1000).toLocaleTimeString());            chart.data.datasets[0].data.push(parseFloat(item.payload_text));        }    });    chart.update();});// WebSocket temps réelconst ws = new WebSocket(`ws://${location.host}/ws`);ws.onopen = () => log("WebSocket connecté");ws.onmessage = (ev) => {    const msg = JSON.parse(ev.data);    if(msg.type === "ping") return;    log(`[LIVE] ${msg.topic}: ${msg.payload}`);    if(msg.topic.includes("temperature")) {        chart.data.labels.push(new Date(msg.ts*1000).toLocaleTimeString());        chart.data.datasets[0].data.push(parseFloat(msg.payload));        if(chart.data.labels.length > 20) {            chart.data.labels.shift();            chart.data.datasets[0].data.shift();        }               chart.update();    }};</script></body>Afficher plus de lignes
+```html
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>IoT Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { font-family: Arial; margin: 20px; }
+#log { white-space: pre; background: #f4f4f4; padding: 10px; height: 150px; overflow-y: scroll; }
+canvas { max-width: 600px; }
+</style>
+</head>
+<body>
+<h1>Tableau de bord IoT</h1>
+<h2>Dernières mesures</h2>
+<div id="log"></div>
+<h2>Graphique</h2>
+<canvas id="chart"></canvas>
+
+<script>
+const logDiv = document.getElementById("log");
+const log = (m) => { logDiv.textContent += m + "\n"; logDiv.scrollTop = logDiv.scrollHeight; };
+
+// Graphique Chart.js
+const ctx = document.getElementById('chart').getContext('2d');
+const chart = new Chart(ctx, {
+    type: 'line',
+    data: { labels: [], datasets: [{ label: 'Température', data: [], borderColor: 'blue', fill: false }] },
+    options: { scales: { y: { beginAtZero: false } } }
+});
+
+// Charger l'historique
+fetch("/messages?limit=20")
+.then(r => r.json())
+.then(data => {
+    data.items.reverse().forEach(item => {
+        log(`[${item.topic}] ${item.payload_text}`);
+        if(item.topic.includes("temperature")) {
+            chart.data.labels.push(new Date(item.ts*1000).toLocaleTimeString());
+            chart.data.datasets[0].data.push(parseFloat(item.payload_text));
+        }
+    });
+    chart.update();
+});
+
+// WebSocket temps réel
+const ws = new WebSocket(`ws://${location.host}/ws`);
+ws.onopen = () => log("WebSocket connecté");
+ws.onmessage = (ev) => {
+    const msg = JSON.parse(ev.data);
+    if(msg.type === "ping") return;
+    log(`[LIVE] ${msg.topic}: ${msg.payload}`);
+    if(msg.topic.includes("temperature")) {
+        chart.data.labels.push(new Date(msg.ts*1000).toLocaleTimeString());
+        chart.data.datasets[0].data.push(parseFloat(msg.payload));
+        if(chart.data.labels.length > 20) {
+            chart.data.labels.shift();
+            chart.data.datasets[0].data.shift();
+        }
+               chart.update();
+    }
+};
+</script>
+</body>
+```
 
 ✅ Résultat
 
