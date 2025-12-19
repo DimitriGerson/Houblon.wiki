@@ -1,10 +1,11 @@
 ✅ Arborescence du projet
-iot-dashboard/
-├── app.py                # API FastAPI
-├── requirements.txt      # Dépendances
-├── dashboard/
-│   └── index.html        # Front HTML/JS
-└── mqtt_data.db          # Base SQLite (déjà créée par ton script)
+
+iot-dashboard/  
+├── app.py                # API FastAPI  
+├── requirements.txt      # Dépendances  
+├── dashboard/  
+│   └── index.html        # Front HTML/JS  
+└── mqtt_data.db          # Base SQLite (déjà créée par ton script)  
 
 
 ✅ 1. Fichier requirements.txt
