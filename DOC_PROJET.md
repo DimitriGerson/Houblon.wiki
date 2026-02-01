@@ -2,6 +2,7 @@
 
 ## Sommaire
 
+- ### fichier-mqtttosqlitedailypy
 - ### fichier-wifiutilspy
 - ### fichier-mainpy
 - ### fichier-networksetuppy
@@ -11,6 +12,15 @@
 - ### fichier-bootpy
 
 ---
+
+## Fichier: mqtt_to_sqlite_daily.py
+
+## Fonction `open_db_for_today`
+
+## Fonction `on_connect`
+
+## Fonction `on_message`
+
 
 ## Fichier: wifi_utils.py
 
@@ -345,6 +355,11 @@ Args:
 
 Returns:
     dict: Données avec température, humidité et statut.
+
+### Méthode `read_bme280`
+
+Lit un capteur BME280 (température et pression).
+Humidité toujours à 0 si le capteur est un BMP280.
 
 ### Méthode `read_sensor`
 
